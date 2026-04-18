@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Robert B. Corpuz — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy-mid: #111827;
+      --navy-light: #1c2a45;
+      --gold: #c9a84c;
+      --gold-light: #e8c97e;
+      --cream: #f5f0e8;
+      --text: #d4cfc4;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10, 15, 30, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 4rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(28,42,69,0.8) 0%, transparent 70%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-name span { color: var(--gold); }
+
+    .hero-title {
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+      max-width: 440px;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); transform: translateY(-2px); }
+
+    /* Photo card */
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 1s 0.5s forwards;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 280px;
+      height: 340px;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -12px;
+      right: 12px; bottom: 12px;
+      border: 1px solid rgba(201,168,76,0.35);
+      z-index: 0;
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, transparent 60%);
+      z-index: 2;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--navy-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-placeholder svg { opacity: 0.3; }
+
+    .badge {
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      width: 90px;
+      height: 90px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      color: var(--navy);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin-top: 0.8rem;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+      margin: 0 4rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+    }
+
+    .info-list { display: flex; flex-direction: column; gap: 1rem; }
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+    }
+    .info-key { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+    .info-val { color: var(--cream); font-weight: 400; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+    .exp-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      padding: 2rem;
+      background: rgba(28,42,69,0.4);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-left: 3px solid var(--gold);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .exp-card:hover { transform: translateX(4px); border-color: rgba(201,168,76,0.4); }
+
+    .exp-meta { color: var(--muted); font-size: 0.8rem; line-height: 1.8; }
+    .exp-meta strong { display: block; color: var(--gold); margin-bottom: 0.3rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .exp-body h3 { color: var(--white); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .exp-body .company { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.8rem; }
+    .exp-body p { font-size: 0.88rem; color: var(--text); line-height: 1.8; }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .edu-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      padding-top: 0.2rem;
+      line-height: 1.4;
+    }
+
+    .edu-body h3 { color: var(--white); font-size: 1rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .edu-body p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── TRAININGS ── */
+    .trainings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .training-chip {
+      padding: 1rem 1.3rem;
+      background: rgba(28,42,69,0.5);
+      border: 1px solid rgba(201,168,76,0.08);
+      font-size: 0.83rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .training-chip:hover { background: rgba(28,42,69,0.8); border-color: rgba(201,168,76,0.25); }
+    .training-chip::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      text-align: center;
+      padding: 5rem 4rem;
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .contact-wrap .section-label { display: block; margin-bottom: 0.6rem; }
+    .contact-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .contact-wrap p { color: var(--muted); margin-bottom: 2.5rem; font-size: 0.92rem; }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-item svg { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-photo-wrap { order: -1; }
+      .hero-desc { max-width: 100%; }
+      .hero-cta { justify-content: center; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
+      .divider { margin: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JRC</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#trainings">Trainings</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <p class="hero-label">Portfolio — Registered Criminologist</p>
+      <h1 class="hero-name">John Robert<br /><span>B. Corpuz</span></h1>
+      <p class="hero-title">Security Professional &amp; Criminology Graduate</p>
+      <p class="hero-desc">
+        A dedicated and hardworking individual with hands-on experience in security operations,
+        law enforcement internship, and public safety. Committed to upholding order,
+        protecting people, and contributing to community welfare.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <!-- Replace the div below with: <img src="photo.jpg" alt="John Robert B. Corpuz" style="width:100%;height:100%;object-fit:cover;"> -->
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>Add Photo</span>
+        </div>
+        <div class="badge">Reg.<br/>Crimino-<br/>logist</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I am a Registered Criminologist and graduate of Bachelor of Science in Criminology
+        from Bataan Heroes College. My academic journey and on-the-job trainings have equipped
+        me with a strong foundation in public safety, law enforcement procedures, and
+        correctional practices.
+      </p>
+      <p>
+        With experience as a Security Officer and CCTV Operator, I have developed keen
+        observational skills and a disciplined work ethic. I am eager to bring these
+        competencies to a dynamic organization where I can continue to grow and make
+        a meaningful contribution.
+      </p>
+    </div>
+    <div class="info-list reveal">
+      <div class="info-item">
+        <span class="info-key">Date of Birth</span>
+        <span class="info-val">December 8, 1994</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Place of Birth</span>
+        <span class="info-val">Balanga City, Bataan</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Age</span>
+        <span class="info-val">30 years old</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Civil Status</span>
+        <span class="info-val">Single</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Nationality</span>
+        <span class="info-val">Filipino</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Height / Weight</span>
+        <span class="info-val">5'9" / 70 kg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work Experience</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <strong>Private Sector</strong>
+        Security Operations
+      </div>
+      <div class="exp-body">
+        <h3>Security Officer</h3>
+        <p class="company">KARPA II Security Service</p>
+        <p>Provided professional security services, ensuring the safety of personnel and assets.
+           Performed regular patrols, monitored suspicious activity, and enforced security protocols.</p>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <strong>Retail / In-House</strong>
+        Security &amp; Surveillance
+      </div>
+      <div class="exp-body">
+        <h3>CCTV Operator / In-House Security Officer</h3>
+        <p class="company">Wilcon Depot Bataan</p>
+        <p>Monitored CCTV systems across the facility, ensured loss prevention, coordinated with
+           management on security concerns, and maintained a safe environment for staff and customers.</p>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <strong>Government</strong>
+        Internship Program
+      </div>
+      <div class="exp-body">
+        <h3>Government Intern — Disaster Risk Reduction</h3>
+        <p class="company">PDRRMO Bataan (The Bunker &amp; Command Center Office)</p>
+        <p>Assisted in disaster risk reduction and management operations at the provincial command
+           center, gaining experience in emergency response coordination and public safety protocols.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-list">
+    <div class="edu-card reveal">
+      <div class="edu-year">2016–<br/>2020</div>
+      <div class="edu-body">
+        <h3>Bachelor of Science in Criminology</h3>
+        <p>Bataan Heroes College · Roman Super Highway, Balanga City, Bataan · Registered Criminologist</p>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2007–<br/>2011</div>
+      <div class="edu-body">
+        <h3>Secondary Education</h3>
+        <p>Bataan National High School · Roman Super Highway, Balanga City, Bataan</p>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">2001–<br/>2007</div>
+      <div class="edu-body">
+        <h3>Primary Education</h3>
+        <p>Balanga Elementary School · Talisay, Balanga City, Bataan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRAININGS -->
+<section id="trainings">
+  <div class="reveal">
+    <p class="section-label">Professional Development</p>
+    <h2 class="section-title">Trainings &amp; Seminars</h2>
+  </div>
+  <div class="trainings-grid">
+    <div class="training-chip reveal">OJT — Philippine National Police (PNP Balanga City)</div>
+    <div class="training-chip reveal">OJT — Bureau of Jail Management &amp; Penology (Bataan District Jail)</div>
+    <div class="training-chip reveal">OJT — City Public Safety Office (CPSO Balanga City)</div>
+    <div class="training-chip reveal">OJT — Parole &amp; Probation Office (PPO Balanga City)</div>
+    <div class="training-chip reveal">First Aid &amp; Water Safety (DT 103) — Certificate of Recognition</div>
+    <div class="training-chip reveal">Certificate of Completion — City Public Safety Office</div>
+    <div class="training-chip reveal">Gender and Development</div>
+    <div class="training-chip reveal">Anti-Smoking Campaign</div>
+    <div class="training-chip reveal">Custodial Procedures</div>
+    <div class="training-chip reveal">Escorting Procedures</div>
+    <div class="training-chip reveal">Anti-Sexual Harassment Act (R.A. 7877)</div>
+    <div class="training-chip reveal">Comprehensive Dangerous Drugs Act (R.A. 9165)</div>
+    <div class="training-chip reveal">Drug Education</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <span class="section-label">Get In Touch</span>
+  <h2>Let's Connect</h2>
+  <p>Open to new opportunities in security, law enforcement support, and public safety.</p>
+  <div class="contact-links">
+    <a class="contact-item" href="mailto:corpuzjay888@gmail.com">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+      </svg>
+      corpuzjay888@gmail.com
+    </a>
+    <a class="contact-item" href="tel:09673696870">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      09673696870
+    </a>
+    <a class="contact-item" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      198 Lote Gallardo St., Cataning, Balanga City, Bataan
+    </a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 John Robert B. Corpuz &mdash; All rights reserved.
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
